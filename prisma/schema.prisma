@@ -28,3 +28,10 @@ model File {
   title   String
   fileUrl String @db.VarChar(255)
 }
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
