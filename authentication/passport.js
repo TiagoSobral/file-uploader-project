@@ -1,6 +1,6 @@
 import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
-import { comparePassword } from './bcrypt';
+import { comparePassword } from './bcrypt.js';
 
 async function verify(username, password, done) {
 	try {
