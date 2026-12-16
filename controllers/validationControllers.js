@@ -1,9 +1,8 @@
+import passport from 'passport';
+
 /* 
--> the following function came to be due to needing to use verify messages
-to populate view. 
--> passport.authenticate has a callback option that accesses the messages sent by done() 
--> for this callback to work req.login has to be called since we are manually checking the login validation
-*/
+-> This function allows errors to show when trying to log in wrong on login page
+-> passport.authenticate has a callback option that accesses the messages sent by done() */
 function authenticationPa(req, res, next) {
 	passport.authenticate('local', (err, user, info) => {
 		if (!user) return res.render('login', { errors: [{ msg: info.msg }] });
@@ -16,4 +15,52 @@ function authenticationPa(req, res, next) {
 	})(req, res, next);
 }
 
-export { authenticationPa };
+/* --- VALIDATION RESULT FUNCTION --- */
+
+function validation(req, res, next) {
+	let route = req.route.path;
+	const errors = validationResult(req);
+	if (!errors.isEmpty()) {
+		return res.status(400).render(`${route}`, {
+			errors: errors.array(),
+		});
+	}
+	next();
+}
+
+/* --- VALIDATION CHAIN --- */
+
+const validationLoginFields = [
+	body('username').trim().notEmpty().withMessage('username is empty'),
+	body('password').trim().notEmpty().withMessage('password is empty'),
+];
+
+const validationSignupFields = [
+	body('firstName').trim().notEmpty().withMessage('name required'),
+	body('lastName').trim().notEmpty().withMessage('Username required'),
+	body('signupUsername')
+		.trim()
+		.notEmpty()
+		.withMessage('username is empty')
+		.isEmail()
+		.withMessage('username must an email'),
+	body('signupPassword')
+		.trim()
+		.notEmpty()
+		.withMessage('password is empty')
+		.isStrongPassword({
+			minLength: 8,
+			minLowercase: 2,
+			minUppercase: 2,
+			minNumbers: 2,
+			returnScore: true,
+		}),
+	body('confirmPassword').custom((value, { req }) => {
+		return value === req.body.signupPassword;
+	}),
+];
+
+const loginValidation = [validationLoginFields, validation, authenticationPa];
+const signUpValidation = [validationSignupFields, validation];
+
+export { validation, loginValidation, signUpValidation };
