@@ -1,4 +1,5 @@
 import passport from 'passport';
+import { body, ExpressValidator, validationResult } from 'express-validator';
 
 /* 
 -> This function allows errors to show when trying to log in wrong on login page
