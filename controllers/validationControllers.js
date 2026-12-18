@@ -1,19 +1,26 @@
 import passport from 'passport';
-import { body, ExpressValidator, validationResult } from 'express-validator';
+import { body, validationResult } from 'express-validator';
 
 /* 
 -> This function allows errors to show when trying to log in wrong on login page
 -> passport.authenticate has a callback option that accesses the messages sent by done() */
 function authenticationPa(req, res, next) {
-	passport.authenticate('local', (err, user, info) => {
-		if (!user) return res.render('login', { errors: [{ msg: info.msg }] });
-		if (err) return next(err);
+	passport.authenticate(
+		'local',
+		{
+			successRedirect: '/',
+			failureMessage: true,
+		},
+		(err, user, info) => {
+			if (!user) return res.render('login', { errors: [{ msg: info.msg }] });
+			if (err) return next(err);
 
-		return req.login(user, () => {
-			// res.redirect has to be called otherwise cannot post will be thrown
-			res.redirect('/');
-		});
-	})(req, res, next);
+			return req.login(user, () => {
+				// res.redirect has to be called otherwise cannot post will be thrown
+				res.redirect('/');
+			});
+		},
+	)(req, res, next);
 }
 
 /* --- VALIDATION RESULT FUNCTION --- */
