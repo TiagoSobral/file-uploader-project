@@ -14,7 +14,7 @@ datasource db {
 
 model User {
   id        Int    @id @default(autoincrement())
-  username  String @db.VarChar(255)
+  username  String @unique @db.VarChar(255)
   firstName String
   lastName  String
   password  String @db.VarChar(255)
