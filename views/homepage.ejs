@@ -7,19 +7,7 @@
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
-		<main>
-			<h1>Upload your file</h1>
-			<form action="/upload" method="post" enctype="multipart/form-data">
-				<label for="uploaded-file"></label>
-				<input
-					type="file"
-					name="uploaded-file"
-					id="uploaded-file"
-					accept="audio/*, video/*, image/*"
-				/>
-				<button type="submit">upload</button>
-			</form>
-		</main>
+		<main><%- include('partials/folders') %></main>
 		<%- include('partials/footer') %>
 	</body>
 </html>

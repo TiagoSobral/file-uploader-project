@@ -1,0 +1,17 @@
+ <section class="create-folder">
+  <form action="/folder/<% locals.folder.id %>/new-file" method="post">
+    <label for="folderName"></label>
+    <input type="text" name="folderName" id="folderName">
+    <button type="submit">create</button>
+  </form>
+</section>
+ <section class="files">
+  <% if (locals.files) { %>
+    <ul>
+      <% files.forEach((file) => {%>
+        <li>file.title</li>
+        <li>file.fileUrl</li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
