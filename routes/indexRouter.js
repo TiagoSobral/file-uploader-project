@@ -4,6 +4,7 @@ import {
 	signUpValidation,
 } from '../controllers/validationControllers.js';
 import { newUser } from '../controllers/userController.js';
+import { uploadMiddlewares } from '../controllers/file-controllers.js';
 
 const indexRouter = Router();
 
@@ -21,5 +22,6 @@ indexRouter.get('/login', (req, res) => {
 	res.render('index');
 });
 indexRouter.post('/login', loginValidation);
+indexRouter.post('/upload', uploadMiddlewares);
 
 export { indexRouter };
