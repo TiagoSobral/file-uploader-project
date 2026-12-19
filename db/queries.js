@@ -11,6 +11,28 @@ async function addUser(firstName, lastName, userName, password) {
 	});
 }
 
+async function createFolder(id, folderName) {
+	await prisma.user.update({
+		where: { id: id },
+		data: {
+			folders: {
+				create: { name: folderName },
+			},
+		},
+	});
+}
+
+async function addFile(idFolder, filename, fileUrl) {
+	await prisma.folder.update({
+		where: { id: idFolder },
+		data: {
+			files: {
+				create: { title: filename, fileUrl: fileUrl },
+			},
+		},
+	});
+}
+
 /* async function getAllFiles(id) {
 	const files = await prisma.file.findMany({
 		where: {
@@ -20,4 +42,4 @@ async function addUser(firstName, lastName, userName, password) {
 	return files;
 } */
 
-export { addUser };
+export { addUser, addFile, createFolder };
