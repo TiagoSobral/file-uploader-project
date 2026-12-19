@@ -13,20 +13,28 @@ datasource db {
 }
 
 model User {
-  id        Int    @id @default(autoincrement())
-  username  String @unique @db.VarChar(255)
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(255)
   firstName String
   lastName  String
-  password  String @db.VarChar(255)
-  files     File[]
+  password  String   @db.VarChar(255)
+  folders   Folder[]
+}
+
+model Folder {
+  id     Int    @id @default(autoincrement())
+  name   String @unique @db.VarChar(255)
+  user   User   @relation(fields: [userId], references: [id])
+  userId Int
+  files  File[]
 }
 
 model File {
-  id      Int    @id @default(autoincrement())
-  user    User   @relation(fields: [userId], references: [id])
-  userId  Int
-  title   String
-  fileUrl String @db.VarChar(255)
+  id       Int    @id @default(autoincrement())
+  title    String
+  fileUrl  String @db.VarChar(255)
+  folder   Folder @relation(fields: [folderId], references: [id])
+  folderId Int
 }
 
 model Session {
