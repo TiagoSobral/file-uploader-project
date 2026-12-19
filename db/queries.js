@@ -33,13 +33,13 @@ async function addFile(idFolder, filename, fileUrl) {
 	});
 }
 
-/* async function getAllFiles(id) {
-	const files = await prisma.file.findMany({
+async function getAllFolders(userId) {
+	const folders = await prisma.folder.findMany({
 		where: {
-			userId: id,
+			id: userId,
 		},
 	});
-	return files;
-} */
+	return folders;
+}
 
-export { addUser, addFile, createFolder };
+export { addUser, addFile, createFolder, getAllFolders };
