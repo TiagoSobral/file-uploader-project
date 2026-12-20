@@ -3,7 +3,7 @@ import { Router } from 'express';
 const folderRouter = Router();
 
 folderRouter.get('/:name', (req, res) => {
-	res.render('folder');
+	res.render('folder', { name: req.params.name });
 });
 
 // future -> delete file

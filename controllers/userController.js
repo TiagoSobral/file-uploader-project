@@ -1,5 +1,6 @@
 import { hashPassword } from '../authentication/bcrypt.js';
 import { addUser } from '../db/queries.js';
+import { getAllFolders } from '../db/queries.js';
 
 async function newUser(req, res) {
 	const { firstName, lastName, signupUsername, signupPassword } = req.body;

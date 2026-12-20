@@ -21,6 +21,6 @@ indexRouter.post('/login', loginValidation);
 indexRouter.post('/upload', uploadMiddlewares);
 indexRouter.post('/new-folder', newFolder);
 
-indexRouter.get('/folder', folderRouter);
+indexRouter.use('/folder', folderRouter);
 
 export { indexRouter };
