@@ -8,12 +8,12 @@ async function newUser(req, res) {
 	res.redirect('/');
 }
 
-/* async function getHomePageInfo(req, res) {
-	const messagesArray = await getAllFiles();
+async function getUserFiles(req, res) {
 	if (req.user) {
-		return res.render('index', { user: req.user, messages: messagesArray });
+		const folders = await getAllFolders(req.user.id);
+		return res.render('homepage', { user: req.user, folders: folders });
 	}
-	res.render('index', { messages: messagesArray });
-} */
+	return res.render('index');
+}
 
-export { newUser };
+export { newUser, getUserFiles };
