@@ -4,10 +4,7 @@ import {
 	signUpValidation,
 } from '../controllers/validationControllers.js';
 import { getUserFiles, newUser } from '../controllers/userController.js';
-import {
-	newFolder,
-	uploadMiddlewares,
-} from '../controllers/file-controllers.js';
+import { newFolder } from '../controllers/file-controllers.js';
 import { folderRouter } from './folderRouter.js';
 
 const indexRouter = Router();
@@ -18,7 +15,6 @@ indexRouter.get('/login', (req, res) => res.render('index'));
 
 indexRouter.post('/sign-up', [signUpValidation, newUser]);
 indexRouter.post('/login', loginValidation);
-indexRouter.post('/upload', uploadMiddlewares);
 indexRouter.post('/new-folder', newFolder);
 
 indexRouter.use('/folder', folderRouter);
