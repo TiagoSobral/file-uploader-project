@@ -3,31 +3,24 @@ import {
 	loginValidation,
 	signUpValidation,
 } from '../controllers/validationControllers.js';
-import { newUser } from '../controllers/userController.js';
+import { getUserFiles, newUser } from '../controllers/userController.js';
 import {
 	newFolder,
 	uploadMiddlewares,
 } from '../controllers/file-controllers.js';
-import { getAllFolders } from '../db/queries.js';
+import { folderRouter } from './folderRouter.js';
 
 const indexRouter = Router();
 
-indexRouter.get('/', async (req, res) => {
-	if (req.user) {
-		const folders = await getAllFolders(req.user.id);
-		return res.render('homepage', { user: req.user, folders: folders });
-	}
-	return res.render('index');
-});
-indexRouter.get('/sign-up', (req, res) => {
-	res.render('sign-up');
-});
+indexRouter.get('/', getUserFiles);
+indexRouter.get('/sign-up', (req, res) => res.render('sign-up'));
+indexRouter.get('/login', (req, res) => res.render('index'));
+
 indexRouter.post('/sign-up', [signUpValidation, newUser]);
-indexRouter.get('/login', (req, res) => {
-	res.render('index');
-});
 indexRouter.post('/login', loginValidation);
 indexRouter.post('/upload', uploadMiddlewares);
 indexRouter.post('/new-folder', newFolder);
+
+indexRouter.get('/folder', folderRouter);
 
 export { indexRouter };
