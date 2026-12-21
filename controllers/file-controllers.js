@@ -4,6 +4,7 @@ import {
 	createFolder,
 	getAllFolders,
 	getFilesFromFolder,
+	getFile,
 } from '../db/queries.js';
 
 const upload = multer({ dest: 'uploads/' });
@@ -27,6 +28,29 @@ async function newFile(req, res) {
 	res.render('folder', { files: files });
 }
 
+async function getFolderFiles(req, res) {
+	const user = req.user;
+	const folderId = Number(req.params.id);
+	const files = await getFilesFromFolder(folderId);
+
+	res.render('folder', { user: user, files: files, id: folderId });
+}
+
+async function getFileDetails(req, res) {
+	const user = req.user;
+	const folderId = Number(req.params.folderId);
+	const fileId = Number(req.params.fileId);
+	const file = await getFile(folderId, fileId);
+
+	res.render('file', { user: user, file: file, id: folderId });
+}
+
 const uploadFileMiddlewares = [upload.single('newFile'), newFile];
 
-export { uploadFileMiddlewares, newFolder, newFile };
+export {
+	uploadFileMiddlewares,
+	newFolder,
+	newFile,
+	getFolderFiles,
+	getFileDetails,
+};
