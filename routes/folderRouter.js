@@ -1,11 +1,14 @@
 import { Router } from 'express';
-import { uploadFileMiddlewares } from '../controllers/file-controllers.js';
+import {
+	getFolderFiles,
+	uploadFileMiddlewares,
+	getFileDetails,
+} from '../controllers/file-controllers.js';
 
 const folderRouter = Router();
 
-folderRouter.get('/:id', (req, res) => {
-	res.render('folder', { id: req.params.id });
-});
+folderRouter.get('/:id', getFolderFiles);
+folderRouter.get('/:folderId/file/:fileId/details', getFileDetails);
 folderRouter.post('/:id/new-file', uploadFileMiddlewares);
 
 // future -> delete file
