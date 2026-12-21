@@ -21,8 +21,9 @@ async function newFile(req, res) {
 	const fileName = req.file.originalname;
 	const fileUrl = req.file.path;
 	const folderId = Number(req.params.id);
+	const fileSize = Number(req.file.size) / (1024 * 1024);
 
-	await addFile(folderId, fileName, fileUrl);
+	await addFile(folderId, fileName, fileUrl, fileSize);
 
 	const files = await getFilesFromFolder(folderId);
 	res.render('folder', { files: files });

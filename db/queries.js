@@ -22,12 +22,12 @@ async function createFolder(id, folderName) {
 	});
 }
 
-async function addFile(folderId, filename, fileUrl) {
+async function addFile(folderId, filename, fileUrl, size) {
 	await prisma.folder.update({
 		where: { id: folderId },
 		data: {
 			files: {
-				create: { title: filename, fileUrl: fileUrl },
+				create: { title: filename, fileUrl: fileUrl, size: size },
 			},
 		},
 	});
