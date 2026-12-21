@@ -34,6 +34,7 @@ model File {
   id        Int      @id @default(autoincrement())
   title     String
   fileUrl   String   @db.VarChar(255)
+  size      Int      @default(0)
   createdAt DateTime @default(now())
   folder    Folder   @relation(fields: [folderId], references: [id])
   folderId  Int
