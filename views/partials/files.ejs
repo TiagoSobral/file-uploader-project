@@ -9,11 +9,10 @@
   <% if (locals.files) { %>
     <ul class="files">
       <% files.forEach((file) => {%>
-        <li class="file">  
+        <li class="file"> 
           <ul>
-            <li><%- file.title %></li>
-            <li><%- file.fileUrl %></li>
-            <li><%- file.createdAt %></li>
+            <li><a href="<%= locals.id %>/file/<%= file.id %>/details"><h1><%- file.title %></h1> </a></li>
+            <li>thumbnail</li>
           </ul>
          </li> 
       <% }) %>
