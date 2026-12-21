@@ -9,7 +9,7 @@ async function newUser(req, res) {
 	res.redirect('/');
 }
 
-async function getUserFiles(req, res) {
+async function getUserFolders(req, res) {
 	if (req.user) {
 		const folders = await getAllFolders(req.user.id);
 		return res.render('homepage', { user: req.user, folders: folders });
@@ -17,4 +17,4 @@ async function getUserFiles(req, res) {
 	return res.render('index');
 }
 
-export { newUser, getUserFiles };
+export { newUser, getUserFolders };
