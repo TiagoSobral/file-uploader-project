@@ -42,13 +42,30 @@ async function getAllFolders(userId) {
 	return folders;
 }
 
-async function getFilesFromFolder(userId) {
+async function getFilesFromFolder(folderId) {
 	const files = await prisma.file.findMany({
 		where: {
-			id: userId,
+			folderId: folderId,
 		},
 	});
 	return files;
 }
 
-export { addUser, addFile, createFolder, getAllFolders, getFilesFromFolder };
+async function getFile(folderId, fileId) {
+	const files = await prisma.file.findUnique({
+		where: {
+			folderId: folderId,
+			id: fileId,
+		},
+	});
+	return files;
+}
+
+export {
+	addUser,
+	addFile,
+	createFolder,
+	getAllFolders,
+	getFilesFromFolder,
+	getFile,
+};
