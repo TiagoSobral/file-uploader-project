@@ -9,7 +9,10 @@
   <% if (locals.folders) { %>
     <ul>
     <% locals.folders.forEach(folder => { %>
-      <li class="folder"><a href="/folder/<%= folder.id %>"><%- folder.name %></a></li>
+      <ul>
+        <li class="folder"><a href="/folder/<%= folder.id %>"><%- folder.name %></a></li>
+        <li><form action="/<%= folder.id %>/delete" method="post"></form></li>
+      </ul>
   <%  }); %>
   </ul>
   <% } %>

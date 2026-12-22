@@ -61,6 +61,29 @@ async function getFile(folderId, fileId) {
 	return files;
 }
 
+async function deleteFile(fileId, folderId) {
+	await prisma.file.delete({
+		where: {
+			id: fileId,
+			folderId: folderId,
+		},
+	});
+}
+
+async function deleteFolder(folderId) {
+	await prisma.file.deleteMany({
+		where: {
+			folderId: folderId,
+		},
+	});
+
+	await prisma.folder.delete({
+		where: {
+			folderId: folderId,
+		},
+	});
+}
+
 export {
 	addUser,
 	addFile,
@@ -68,4 +91,6 @@ export {
 	getAllFolders,
 	getFilesFromFolder,
 	getFile,
+	deleteFile,
+	deleteFolder,
 };

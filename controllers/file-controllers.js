@@ -5,6 +5,8 @@ import {
 	getAllFolders,
 	getFilesFromFolder,
 	getFile,
+	deleteFile,
+	deleteFolder,
 } from '../db/queries.js';
 
 const upload = multer({ dest: 'uploads/' });
@@ -46,6 +48,25 @@ async function getFileDetails(req, res) {
 	res.render('file', { user: user, file: file, id: folderId });
 }
 
+async function eraseFile(req, res) {
+	const folderId = req.params.folderId;
+	const fileId = req.params.fileId;
+
+	await deleteFile(fileId, folderId);
+	const files = await getFile(folderId, fileId);
+
+	res.render('folder', { user: user, files: files });
+}
+
+async function eraseFolder(req, res) {
+	const folderId = req.params.folderId;
+
+	await deleteFolder(folderId);
+
+	const folders = await getAllFolders(user.id);
+	res.render('homepage', { user: user, folders: folders });
+}
+
 const uploadFileMiddlewares = [upload.single('newFile'), newFile];
 
 export {
@@ -54,4 +75,6 @@ export {
 	newFile,
 	getFolderFiles,
 	getFileDetails,
+	eraseFile,
+	eraseFolder,
 };

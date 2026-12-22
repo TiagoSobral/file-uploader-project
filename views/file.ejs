@@ -9,9 +9,11 @@
 		<%- include('partials/navbar') %>
 		<main>
 			<ul class="file">
-				<li><%= file.title %></li>
-				<li>url: <%= file.fileUrl %></li>
-				<li>created: <%= file.createdAt %></li>
+				<li><b>name:</b> <%= file.title %></li>
+				<li><b>url:</b> <%= file.fileUrl %></li>
+				<li><b>created:</b> <%= file.createdAt %></li>
+				<li><a href="/<%= file.id %>/download"></a></li>
+				<li><form action="/<%= file.id %>/delete" method="post"></form></li>
 			</ul>
 		</main>
 		<%- include('partials/footer') %>

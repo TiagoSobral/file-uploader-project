@@ -7,7 +7,17 @@
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
-		<main><%- include('partials/files') %></main>
+		<main>
+			<section>
+				<ul>
+					<li>
+						<h1><%= locals.folder.name %></h1>
+					</li>
+					<li><form action="/<%= folder.id %>/delete" method="post"></form></li>
+				</ul>
+			</section>
+			<%- include('partials/files') %>
+		</main>
 		<%- include('partials/footer') %>
 	</body>
 </html>
