@@ -10,11 +10,11 @@ import {
 const folderRouter = Router();
 
 folderRouter.get('/:id', getFolderFiles);
-folderRouter.get('/:folderId/file/:fileId/details', getFileDetails);
-folderRouter.get('file/:id/download', downloadFile);
+folderRouter.get('/file/:fileId/details', getFileDetails);
+// folderRouter.get('file/:id/download', downloadFile);
 
-folderRouter.post('file/:id/new-file', uploadFileMiddlewares);
-folderRouter.post('/:folderId/file/:fileId/delete', eraseFile);
+folderRouter.post('folder/:folderId/new-file', uploadFileMiddlewares);
+folderRouter.post('/file/:fileId/delete', eraseFile);
 folderRouter.post('/:folderId/delete', eraseFolder);
 
 // future -> rename file
