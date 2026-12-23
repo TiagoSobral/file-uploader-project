@@ -60,10 +60,9 @@ async function getFilesFromFolder(folderId) {
 	return files;
 }
 
-async function getFile(folderId, fileId) {
+async function getFile(fileId) {
 	const files = await prisma.file.findUnique({
 		where: {
-			folderId: folderId,
 			id: fileId,
 		},
 	});
