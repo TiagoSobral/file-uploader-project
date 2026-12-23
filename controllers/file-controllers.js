@@ -7,6 +7,7 @@ import {
 	getFile,
 	deleteFile,
 	deleteFolder,
+	getFolder,
 } from '../db/queries.js';
 
 const upload = multer({ dest: 'uploads/' });
@@ -34,9 +35,10 @@ async function newFile(req, res) {
 async function getFolderFiles(req, res) {
 	const user = req.user;
 	const folderId = Number(req.params.id);
+	const currFolder = await getFolder(folderId);
 	const files = await getFilesFromFolder(folderId);
 
-	res.render('folder', { user: user, files: files, id: folderId });
+	res.render('folder', { user: user, files: files, folder: currFolder });
 }
 
 async function getFileDetails(req, res) {

@@ -33,6 +33,15 @@ async function addFile(folderId, filename, fileUrl, size) {
 	});
 }
 
+async function getFolder(folderId) {
+	const folder = await prisma.folder.findUnique({
+		where: {
+			id: folderId,
+		},
+	});
+	return folder;
+}
+
 async function getAllFolders(userId) {
 	const folders = await prisma.folder.findMany({
 		where: {
@@ -93,4 +102,5 @@ export {
 	getFile,
 	deleteFile,
 	deleteFolder,
+	getFolder,
 };
