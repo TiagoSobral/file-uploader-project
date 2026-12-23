@@ -8,12 +8,16 @@
 	<body>
 		<%- include('partials/navbar') %>
 		<main>
-			<section>
+			<section class="folder-info">
 				<ul>
 					<li>
 						<h1><%= locals.folder.name %></h1>
 					</li>
-					<li><form action="/<%= folder.id %>/delete" method="post"></form></li>
+					<li>
+						<form action="/<%= folder.id %>/delete" method="post">
+							<button type="submit">delete folder</button>
+						</form>
+					</li>
 				</ul>
 			</section>
 			<%- include('partials/files') %>
