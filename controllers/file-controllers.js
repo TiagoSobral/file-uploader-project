@@ -9,8 +9,29 @@ import {
 	deleteFolder,
 	getFolder,
 } from '../db/queries.js';
+import { supabase } from '../db/supabase.js';
 
-const upload = multer({ dest: 'uploads/' });
+function multerMiddleware(req, res, next) {
+	const storage = multer.memoryStorage();
+	const upload = multer({ storage: storage });
+
+	upload.single('newFile');
+	next();
+}
+
+async function uploadMiddleware(req, res) {
+	const fileUrl = req.file.path;
+	const file = req.file.buffer;
+	const folderId = Number(req.params.id);
+
+	const { error } = await supabase.storage.from(folderId).upload(fileUrl, file);
+
+	if (error) {
+		console.log(error);
+	}
+}
+
+// const upload = multer({ dest: 'uploads/' });
 
 async function newFolder(req, res) {
 	const user = req.user;
@@ -34,7 +55,7 @@ async function newFile(req, res) {
 
 async function getFolderFiles(req, res) {
 	const user = req.user;
-	const folderId = Number(req.params.id);
+	const folderId = Number(req.params.folderId);
 	const currFolder = await getFolder(folderId);
 	const files = await getFilesFromFolder(folderId);
 
@@ -69,7 +90,14 @@ async function eraseFolder(req, res) {
 	res.render('homepage', { user: user, folders: folders });
 }
 
-const uploadFileMiddlewares = [upload.single('newFile'), newFile];
+async function downloadFile(req, res) {
+	const fileId = req.params.fileId;
+	const file = getFile(fileId);
+	const url = file.fileUrl;
+	// figure out how to download a file from the cloud
+}
+
+const uploadFileMiddlewares = [multerMiddleware, uploadMiddleware, newFile];
 
 export {
 	uploadFileMiddlewares,
@@ -79,4 +107,5 @@ export {
 	getFileDetails,
 	eraseFile,
 	eraseFolder,
+	downloadFile,
 };
