@@ -11,20 +11,15 @@ import {
 } from '../db/queries.js';
 import { supabase } from '../db/supabase.js';
 
-function multerMiddleware(req, res, next) {
-	const storage = multer.memoryStorage();
-	const upload = multer({ storage: storage });
-
-	upload.single('newFile');
-	next();
-}
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
 
 async function uploadMiddleware(req, res) {
-	const fileUrl = req.file.path;
 	const file = req.file.buffer;
 	const folderId = Number(req.params.id);
+	const fileUrl = `/${folderId}/${req.file.originalname}`;
 
-	const { error } = await supabase.storage.from(folderId).upload(fileUrl, file);
+	const { error } = await supabase.storage.from('files').upload(fileUrl, file);
 
 	if (error) {
 		console.log(error);
@@ -97,7 +92,11 @@ async function downloadFile(req, res) {
 	// figure out how to download a file from the cloud
 }
 
-const uploadFileMiddlewares = [multerMiddleware, uploadMiddleware, newFile];
+const uploadFileMiddlewares = [
+	upload.single('newFile'),
+	uploadMiddleware,
+	newFile,
+];
 
 export {
 	uploadFileMiddlewares,
