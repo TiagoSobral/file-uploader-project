@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import 'dotenv/config.js';
 import './authentication/passport.js';
+import './db/supabase.js';
 import { session } from './lib/prisma.js';
 import { indexRouter } from './routes/indexRouter.js';
 import passport from 'passport';
