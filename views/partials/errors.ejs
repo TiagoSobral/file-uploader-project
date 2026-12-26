@@ -1,7 +1,13 @@
 <% if (locals.errors) {%>
-  <ul>
-    <% errors.forEach(function(error) { %>
-      <li><%= error.message %></li>
-    <% }); %>
-  </ul>
+  <% if (locals.errors.length == undefined) {%>
+    <ul>
+        <li><%= errors.message %></li>
+    </ul>
+  <% } else { %>
+    <ul>
+      <% errors.forEach(function(error) { %>
+        <li><%= error.message %></li>
+      <% }); %>
+    </ul>
+  <% } %>
 <% } %>
