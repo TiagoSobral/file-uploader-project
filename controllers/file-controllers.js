@@ -16,7 +16,7 @@ const upload = multer({ storage: storage });
 
 async function uploadMiddleware(req, res) {
 	const file = req.file.buffer;
-	const folderId = req.params.id;
+	const folderId = req.params.folderId;
 	const contentType = req.file.mimetype;
 	const fileUrl = `/${folderId}/${req.file.originalname}`;
 
