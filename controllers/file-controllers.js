@@ -25,17 +25,16 @@ async function newFile(req, res, next) {
 	const { error } = await supabase.storage
 		.from('files')
 		.upload(fileUrl, file, { contentType: `${contentType}` });
-	const files = await getFilesFromFolder(folderId);
+	const files = await getFilesFromFolder(Number(folderId));
+	const folder = await getFolder(Number(folderId));
 
 	if (error) {
-		res.render('folder', { files: files, errors: error.message });
+		res.render('folder', { files: files, errors: error.message, folder: folder });
 	} else {
 		await addFile(Number(folderId), fileName, fileUrl, fileSize);
-		res.render('folder', { files: files });
+		res.render('folder', { files: files, folder: folder });
 	}
 }
-
-// const upload = multer({ dest: 'uploads/' });
 
 async function newFolder(req, res) {
 	const user = req.user;
