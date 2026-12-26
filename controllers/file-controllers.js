@@ -14,18 +14,24 @@ import { supabase } from '../db/supabase.js';
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
-async function uploadMiddleware(req, res) {
+async function newFile(req, res, next) {
 	const file = req.file.buffer;
+	const fileName = req.file.originalname;
 	const folderId = req.params.folderId;
 	const contentType = req.file.mimetype;
-	const fileUrl = `/${folderId}/${req.file.originalname}`;
+	const fileUrl = `/${folderId}/${fileName}`;
+	const fileSize = Number(req.file.size) / (1024 * 1024);
 
 	const { error } = await supabase.storage
 		.from('files')
 		.upload(fileUrl, file, { contentType: `${contentType}` });
+	const files = await getFilesFromFolder(folderId);
 
 	if (error) {
-		console.log(error);
+		res.render('folder', { files: files, error: error });
+	} else {
+		await addFile(Number(folderId), fileName, fileUrl, fileSize);
+		res.render('folder', { files: files });
 	}
 }
 
@@ -37,18 +43,6 @@ async function newFolder(req, res) {
 
 	const folders = await getAllFolders(user.id);
 	res.render('homepage', { user: user, folders: folders });
-}
-
-async function newFile(req, res) {
-	const fileName = req.file.originalname;
-	const fileUrl = req.file.path;
-	const folderId = Number(req.params.id);
-	const fileSize = Number(req.file.size) / (1024 * 1024);
-
-	await addFile(folderId, fileName, fileUrl, fileSize);
-
-	const files = await getFilesFromFolder(folderId);
-	res.render('folder', { files: files });
 }
 
 async function getFolderFiles(req, res) {
@@ -95,16 +89,11 @@ async function downloadFile(req, res) {
 	// figure out how to download a file from the cloud
 }
 
-const uploadFileMiddlewares = [
-	upload.single('newFile'),
-	uploadMiddleware,
-	newFile,
-];
+const uploadFileMiddlewares = [upload.single('newFile'), newFile];
 
 export {
 	uploadFileMiddlewares,
 	newFolder,
-	newFile,
 	getFolderFiles,
 	getFileDetails,
 	eraseFile,
