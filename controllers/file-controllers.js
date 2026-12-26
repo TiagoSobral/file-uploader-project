@@ -28,7 +28,7 @@ async function newFile(req, res, next) {
 	const files = await getFilesFromFolder(folderId);
 
 	if (error) {
-		res.render('folder', { files: files, error: error });
+		res.render('folder', { files: files, errors: error.message });
 	} else {
 		await addFile(Number(folderId), fileName, fileUrl, fileSize);
 		res.render('folder', { files: files });
