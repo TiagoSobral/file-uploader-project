@@ -32,7 +32,7 @@ model Folder {
 
 model File {
   id        Int      @id @default(autoincrement())
-  title     String
+  title     String   @unique
   fileUrl   String   @db.VarChar(255)
   size      Int      @default(0)
   createdAt DateTime @default(now())
