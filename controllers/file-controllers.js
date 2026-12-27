@@ -32,7 +32,7 @@ async function newFile(req, res, next) {
 		res.render('folder', { files: files, errors: error, folder: folder });
 	} else {
 		await addFile(Number(folderId), fileName, fileUrl, fileSize);
-		res.render('folder', { files: files, folder: folder });
+		res.render('folder', { user: req.user, files: files, folder: folder });
 	}
 }
 
@@ -40,8 +40,9 @@ async function newFolder(req, res) {
 	const user = req.user;
 	await createFolder(user.id, req.body.folderName);
 
-	const folders = await getAllFolders(user.id);
-	res.render('homepage', { user: user, folders: folders });
+	// const folders = await getAllFolders(user.id);
+	// res.render('homepage', { user: user, folders: folders });
+	res.redirect('/');
 }
 
 async function getFolderFiles(req, res) {
@@ -67,9 +68,10 @@ async function eraseFile(req, res) {
 	const fileId = Number(req.params.fileId);
 
 	await deleteFile(fileId, folderId);
-	const files = await getFile(folderId, fileId);
+	const folder = await getFolder(folderId);
+	const files = await getFilesFromFolder(folderId);
 
-	res.render('folder', { user: user, files: files });
+	res.render('folder', { user: user, folder: folder, files: files });
 }
 
 async function eraseFolder(req, res) {
@@ -77,14 +79,15 @@ async function eraseFolder(req, res) {
 
 	await deleteFolder(folderId);
 
-	const folders = await getAllFolders(user.id);
-	res.render('homepage', { user: user, folders: folders });
+	res.redirect('/');
 }
 
 async function downloadFile(req, res) {
 	const fileId = req.params.fileId;
 	const file = getFile(fileId);
 	const url = file.fileUrl;
+
+	const { error } = await supabase.storage.from('files').download(url);
 	// figure out how to download a file from the cloud
 }
 
