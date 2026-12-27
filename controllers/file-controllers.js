@@ -63,8 +63,8 @@ async function getFileDetails(req, res) {
 }
 
 async function eraseFile(req, res) {
-	const folderId = req.params.folderId;
-	const fileId = req.params.fileId;
+	const folderId = Number(req.params.folderId);
+	const fileId = Number(req.params.fileId);
 
 	await deleteFile(fileId, folderId);
 	const files = await getFile(folderId, fileId);
@@ -73,7 +73,7 @@ async function eraseFile(req, res) {
 }
 
 async function eraseFolder(req, res) {
-	const folderId = req.params.folderId;
+	const folderId = Number(req.params.folderId);
 
 	await deleteFolder(folderId);
 
