@@ -87,7 +87,7 @@ async function deleteFolder(folderId) {
 
 	await prisma.folder.delete({
 		where: {
-			folderId: folderId,
+			id: folderId,
 		},
 	});
 }
