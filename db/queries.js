@@ -45,7 +45,7 @@ async function getFolder(folderId) {
 async function getAllFolders(userId) {
 	const folders = await prisma.folder.findMany({
 		where: {
-			id: userId,
+			userId: userId,
 		},
 	});
 	return folders;
@@ -61,12 +61,12 @@ async function getFilesFromFolder(folderId) {
 }
 
 async function getFile(fileId) {
-	const files = await prisma.file.findUnique({
+	const file = await prisma.file.findUnique({
 		where: {
 			id: fileId,
 		},
 	});
-	return files;
+	return file;
 }
 
 async function deleteFile(fileId, folderId) {
