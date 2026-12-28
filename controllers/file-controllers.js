@@ -58,9 +58,9 @@ async function getFileDetails(req, res) {
 	const user = req.user;
 	const folderId = Number(req.params.folderId);
 	const fileId = Number(req.params.fileId);
-	const file = await getFile(folderId, fileId);
+	const file = await getFile(fileId);
 
-	res.render('file', { user: user, file: file, id: folderId });
+	res.render('file', { user: user, file: file, folderId: folderId });
 }
 
 async function eraseFile(req, res) {
@@ -83,11 +83,18 @@ async function eraseFolder(req, res) {
 }
 
 async function downloadFile(req, res) {
-	const fileId = req.params.fileId;
-	const file = getFile(fileId);
+	const fileId = Number(req.params.fileId);
+	const file = await getFile(fileId);
 	const url = file.fileUrl;
 
-	const { error } = await supabase.storage.from('files').download(url);
+	const { data, error } = await supabase.storage.from('files').download(url);
+	console.log(data);
+
+	if (error) {
+		console.log(error);
+	}
+
+	res.download(url);
 	// figure out how to download a file from the cloud
 }
 
