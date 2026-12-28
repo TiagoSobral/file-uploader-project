@@ -12,8 +12,19 @@
 				<li><b>name:</b> <%= file.title %></li>
 				<li><b>url:</b> <%= file.fileUrl %></li>
 				<li><b>created:</b> <%= file.createdAt %></li>
-				<li><a href="/<%= file.id %>/download"></a></li>
-				<li><form action="/<%= file.id %>/delete" method="post"></form></li>
+				<li>
+					<a href="/folder/<%= locals.folderId %>/file/<%= file.id %>/download"
+						>download file</a
+					>
+				</li>
+				<li>
+					<form
+						action="/folder/<%= locals.folderId %>/file/<%= file.id %>/delete"
+						method="post"
+					>
+						<button type="submit">delete file</button>
+					</form>
+				</li>
 			</ul>
 		</main>
 		<%- include('partials/footer') %>

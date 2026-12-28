@@ -14,7 +14,7 @@
       <% files.forEach((file) => {%>
         <li class="file"> 
           <ul>
-            <li><a href="/file/<%= file.id %>/details"><h1><%- file.title %></h1> </a></li>
+            <li><a href="/folder/<%= locals.folder.id %>/file/<%= file.id %>/details"><h1><%- file.title %></h1> </a></li>
             <li>thumbnail</li>
           </ul>
          </li> 
