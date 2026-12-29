@@ -88,14 +88,17 @@ async function downloadFile(req, res) {
 	const url = file.fileUrl;
 
 	const { data, error } = await supabase.storage.from('files').download(url);
-	console.log(data);
+
+	let newFile = Buffer.from(await data.arrayBuffer());
 
 	if (error) {
 		console.log(error);
 	}
 
-	res.download(url);
-	// figure out how to download a file from the cloud
+	res.attachment(url);
+	// sets Content-Disposition: attachment to header and content type
+	res.send(newFile);
+	// sends file which prompts browser to download
 }
 
 const uploadFileMiddlewares = [upload.single('newFile'), newFile];
