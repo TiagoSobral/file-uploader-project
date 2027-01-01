@@ -80,10 +80,20 @@ async function eraseFile(req, res) {
 
 async function eraseFolder(req, res) {
 	const folderId = Number(req.params.folderId);
+	// folder is needed since supabase has folders with names (might change)
+	const folder = await getFolder(folderId);
 
-	await deleteFolder(folderId);
+	// empty bucket first
+	const emptyFolder = await supabase.storage.emptyBucket(folder.name);
+	// delete bucket after
+	const deleteBucket = await supabase.storage.deleteBucket(folder.name);
 
-	res.redirect('/');
+	if (!emptyFolder.error && !deleteBucket) {
+		await deleteFolder(folderId);
+
+		return res.redirect('/');
+	}
+	console.log(emptyFolder.error, deleteBucket.error);
 }
 
 async function downloadFile(req, res) {
