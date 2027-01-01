@@ -154,20 +154,21 @@ footer > ul {
 
 footer,
 header > ul,
-button[type='submit'], .download-file
-/* .create-files > form, */
-.file > ul {
+button[type='submit'],
+.download-file .file > ul {
 	background: rgba(255, 255, 255, 0.277);
 	backdrop-filter: blur(5px);
 }
 
 button[type='submit'],
-.download-file {
+.download-file,
+::file-selector-button {
 	appearance: none;
 	border-style: none;
 	border-radius: 5px;
 
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+	color: rgb(68, 113, 139);
 }
 
 /* WHEN NO USER NAVBAR	*/
@@ -211,6 +212,8 @@ input[type='file'] {
 	border-style: none;
 	border-radius: 5px;
 	margin-right: 1rem;
+	font-weight: 500;
+	font-family: 'coolvetica';
 
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
 }
@@ -247,13 +250,14 @@ main > .file {
 }
 
 .download-file:hover,
-.delete-button:hover {
+.delete-button:hover,
+button[type='submit']:hover,
+::file-selector-button:hover {
 	background-color: aliceblue;
 	scale: 1.02;
 }
 
 .delete-button {
-	color: rgb(68, 113, 139);
 	width: 100%;
 }
 
