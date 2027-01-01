@@ -92,7 +92,8 @@ main {
 	align-items: center;
 }
 
-.folder-blocks {
+.folder-blocks,
+.files {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
@@ -127,14 +128,14 @@ footer > ul {
 
 .github,
 .home,
-.folder-delete-btn {
+.folder .folder-delete-btn {
 	display: block;
 	height: 25px;
 	width: 25px;
 	background-size: contain;
 }
 
-.folder-delete-btn {
+.folder .folder-delete-btn {
 	background-color: inherit;
 	border-style: none;
 	background-image: url(assets/delete.svg);
@@ -145,7 +146,7 @@ footer > ul {
 .github:hover,
 .deleteBtn:hover,
 .home:hover,
-.folder-delete-btn:hover {
+.folder .folder-delete-btn:hover {
 	scale: 1.2;
 }
 
@@ -154,12 +155,13 @@ footer > ul {
 footer,
 header > ul,
 button[type='submit'],
+button[type='submit']:not(.folder-delete-btn),
 .download-file .file > ul {
 	background: rgba(255, 255, 255, 0.277);
 	backdrop-filter: blur(5px);
 }
 
-button[type='submit'],
+button[type='submit']:not(.folder-delete-btn),
 .download-file,
 ::file-selector-button {
 	appearance: none;

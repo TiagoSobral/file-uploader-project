@@ -13,7 +13,7 @@
     <% locals.folders.forEach(folder => { %>
       <ul class="folder">
         <li class="folder-link"><h2><a href="/folder/<%= folder.id %>"><%- folder.name %></a></h2></li>
-        <li class="folder-delete-btn"><form action="/<%= folder.id %>/delete" method="post"></form></li>
+        <li ><form action="/folder/<%= folder.id %>/delete" method="post"><button type="submit" class="folder-delete-btn"></button></form></li>
       </ul>
   <%  }); %>
   </ul>
