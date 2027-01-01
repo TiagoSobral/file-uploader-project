@@ -17,4 +17,13 @@ async function getUserFolders(req, res) {
 	return res.render('index');
 }
 
-export { newUser, getUserFolders };
+function userLogout(req, res) {
+	req.logout((err) => {
+		if (err) {
+			return next(err);
+		}
+		return res.redirect('/');
+	});
+}
+
+export { newUser, getUserFolders, userLogout };

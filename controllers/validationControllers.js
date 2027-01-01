@@ -12,7 +12,10 @@ function authenticationPa(req, res, next) {
 			failureMessage: true,
 		},
 		(err, user, info) => {
-			if (!user) return res.render('login', { errors: [{ msg: info.msg }] });
+			if (!user)
+				return res.render('index', {
+					errors: [{ message: 'username or password are incorrect' }],
+				});
 			if (err) return next(err);
 
 			return req.login(user, () => {
