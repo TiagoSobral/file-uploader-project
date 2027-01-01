@@ -288,3 +288,9 @@ header a:hover {
 .file > li:last-of-type {
 	width: 100%;
 }
+
+/* errors */
+
+.errors {
+	padding-left: 0.5rem;
+}

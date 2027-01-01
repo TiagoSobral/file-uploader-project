@@ -1,10 +1,10 @@
 <% if (locals.errors) {%>
   <% if (locals.errors.length == undefined) {%>
-    <ul>
+    <ul class="errors">
         <li><%= errors.message %></li>
     </ul>
   <% } else { %>
-    <ul>
+    <ul class="errors">
       <% errors.forEach(function(error) { %>
         <li><%= error.message %></li>
       <% }); %>
