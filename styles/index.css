@@ -1,6 +1,5 @@
 @import url(./reset.css);
 @import url(./fonts.css);
-@import url(./new-message.css);
 @import url(./sign-up.css);
 @import url(./login.css);
 @import url(./mediaqueries.css);
@@ -69,8 +68,7 @@ main {
 	padding-top: 3rem;
 }
 
-.files,
-.folder-blocks {
+.files {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	align-items: center;
@@ -85,12 +83,22 @@ main {
 
 .folder {
 	display: grid;
+	grid-template-columns: repeat(2, 1fr);
 	padding: 1rem;
 	border-style: solid;
 	border-width: 0.05rem;
 	border-radius: 0.5rem;
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
-	min-width: 350px;
+	align-items: center;
+}
+
+.folder-blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.folder-delete-btn {
+	justify-self: end;
 }
 
 /* FOOTER */
@@ -119,14 +127,14 @@ footer > ul {
 
 .github,
 .home,
-.deleteBtn {
+.folder-delete-btn {
 	display: block;
 	height: 25px;
 	width: 25px;
 	background-size: contain;
 }
 
-.deleteBtn {
+.folder-delete-btn {
 	background-color: inherit;
 	border-style: none;
 	background-image: url(assets/delete.svg);
@@ -136,7 +144,8 @@ footer > ul {
 
 .github:hover,
 .deleteBtn:hover,
-.home:hover {
+.home:hover,
+.folder-delete-btn:hover {
 	scale: 1.2;
 }
 
