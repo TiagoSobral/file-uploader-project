@@ -71,11 +71,24 @@ async function eraseFile(req, res) {
 	const folderId = Number(req.params.folderId);
 	const fileId = Number(req.params.fileId);
 
-	await deleteFile(fileId, folderId);
 	const folder = await getFolder(folderId);
-	const files = await getFilesFromFolder(folderId);
+	const file = await getFile(fileId);
+	const deleteFile = await supabase.from(folder.name).remove([file.title]);
 
-	res.render('folder', { user: user, folder: folder, files: files });
+	// first deletes from supabase, if there is no error deletes from database
+	if (!deleteFile.error) {
+		await deleteFile(fileId, folderId);
+		return res.redirect(`/folder/${folderId}`);
+	}
+
+	// in case that there is error it will show error on the page
+	const files = getFilesFromFolder(folderId);
+	res.render('folder', {
+		user: user,
+		folder: folder,
+		files: files,
+		errors: deleteFile.error,
+	});
 }
 
 async function eraseFolder(req, res) {
