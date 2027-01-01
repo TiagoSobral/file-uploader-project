@@ -69,11 +69,11 @@ main {
 	padding-top: 3rem;
 }
 
-.files {
+.files,
+.folder-blocks {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	align-items: center;
-	/* padding: 2rem; */
 }
 
 .file > ul {
@@ -81,16 +81,6 @@ main {
 	border: solid black 1px;
 	padding: 1rem;
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
-}
-
-.folder-blocks {
-	display: grid;
-	grid-template-rows: repeat(3, minmax(50px, auto));
-	grid-auto-columns: minmax(auto, 100px);
-	gap: 0.8rem;
-	/* padding: 2rem; */
-	overflow-y: hidden;
-	justify-self: start;
 }
 
 .folder {
@@ -183,6 +173,10 @@ button[type='submit'],
 
 /* FOLDERS */
 
+.folder-blocks {
+	gap: 0.5rem;
+}
+
 .folder-info > ul {
 	display: flex;
 	align-items: center;
@@ -197,9 +191,21 @@ button[type='submit'],
 	padding-top: 2rem;
 }
 
-.create-files > form {
+.create-files > form,
+.create-folder {
 	padding: 0.2rem;
 	max-width: 400px;
+	border: solid 1px rgba(0, 0, 0, 0.24);
+	border-radius: 5px;
+	padding-left: 1rem;
+}
+
+section > .files,
+.folders > ul,
+.folder-blocks {
+	border-top: solid 1px rgba(0, 0, 0, 0.24);
+	border-radius: 5px;
+	padding-top: 2rem;
 }
 
 input[type='file'] {
@@ -216,6 +222,14 @@ input[type='file'] {
 	font-family: 'coolvetica';
 
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+}
+
+.create-folder {
+	padding: 1rem;
+}
+
+.folders {
+	padding-top: 2rem;
 }
 
 /* FILE PAGE */
@@ -242,6 +256,10 @@ main > .file {
 	color: rgba(36, 68, 106, 0.841);
 }
 
+.file > ul {
+	width: 90%;
+}
+
 .download-file {
 	/* border: solid 1px rgba(0, 0, 0, 0.054); */
 	border-radius: 5px;
@@ -252,9 +270,15 @@ main > .file {
 .download-file:hover,
 .delete-button:hover,
 button[type='submit']:hover,
-::file-selector-button:hover {
+::file-selector-button:hover,
+.folder:hover {
 	background-color: aliceblue;
 	scale: 1.02;
+}
+
+header a:hover {
+	scale: 1.02;
+	color: aliceblue;
 }
 
 .delete-button {
