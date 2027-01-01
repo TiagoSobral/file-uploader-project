@@ -38,11 +38,15 @@ async function newFile(req, res, next) {
 
 async function newFolder(req, res) {
 	const user = req.user;
-	await createFolder(user.id, req.body.folderName);
 
-	// const folders = await getAllFolders(user.id);
-	// res.render('homepage', { user: user, folders: folders });
-	res.redirect('/');
+	const { error } = await supabase.storage.createBucket(req.body.folderName);
+
+	if (!error) {
+		await createFolder(user.id, req.body.folderName);
+		return res.redirect('/');
+	}
+
+	res.render('homepage', { user: user, errors: error });
 }
 
 async function getFolderFiles(req, res) {
