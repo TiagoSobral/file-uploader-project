@@ -1,5 +1,6 @@
  <section class="create-files">
   <form action="/folder/<%= locals.folder.id %>/new-file" method="post" enctype="multipart/form-data">
+    <h1>add new file</h1>
     <label for="newFile"></label>
     <input type="file" name="newFile" id="newFile">
     <button type="submit">create</button>
@@ -8,7 +9,8 @@
 <section class="errors">
   <%- include('errors') %>
 </section>
- <section class="files">
+ <section >
+  <h1>files</h1>
   <% if (locals.files) { %>
     <ul class="files">
       <% files.forEach((file) => {%>

@@ -3,16 +3,26 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="/index.css" />
 		<title>File Uploader</title>
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
 		<main>
 			<ul class="file">
-				<li><b>name:</b> <%= file.title %></li>
-				<li><b>url:</b> <%= file.fileUrl %></li>
-				<li><b>created:</b> <%= file.createdAt %></li>
 				<li>
+					<h1><u>name:</u></h1>
+					<%= file.title %>
+				</li>
+				<li>
+					<h1><u>url:</u></h1>
+					<%= file.fileUrl %>
+				</li>
+				<li>
+					<h1><u>created:</u></h1>
+					<%= file.createdAt %>
+				</li>
+				<li class="download-file">
 					<a href="/folder/<%= locals.folderId %>/file/<%= file.id %>/download"
 						>download file</a
 					>
@@ -22,7 +32,7 @@
 						action="/folder/<%= locals.folderId %>/file/<%= file.id %>/delete"
 						method="post"
 					>
-						<button type="submit">delete file</button>
+						<button type="submit" class="delete-button">delete file</button>
 					</form>
 				</li>
 			</ul>
