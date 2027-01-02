@@ -17,7 +17,7 @@
         <li class="file"> 
           <ul>
             <li><a href="/folder/<%= locals.folder.id %>/file/<%= file.id %>/details"><h1><%- file.title %></h1> </a></li>
-            <li>thumbnail</li>
+            <li ><form action="/folder/<%= locals.folder.id %>/file/<%= file.id %>/delete" method="post"><button type="submit" class="file-delete-btn"></button></form></li>
           </ul>
          </li> 
       <% }) %>
